@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #ffb400;
+  --seconderyColor: rgb(227, 227, 227);
+}
+
+body{
+  background-color: var(--seconderyColor);
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height:1.5em;
+  font-weight: 800;
+
+}
