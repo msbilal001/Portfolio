@@ -1,4 +1,3 @@
-import React from "react";
 import Header from "./Header";
 import { RecomendationData } from "../constant/data";
 import Slider from "react-slick";
@@ -7,44 +6,47 @@ import "slick-carousel/slick/slick-theme.css";
 
 const Recommendations = () => {
   // For Carousel.
-  var settings = {
-    arrows: false,
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 3,
-    slidesToScroll: 1,
-    appendDots: (dots) => (
-        <ul className="text-orange-600 w-8 h-8 flex m-auto py-3 "> {dots} </ul>
-    ),
-    initialSlide: 0,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
-          infinite: true,
-          dots: true,
-        },
+ const settings = {
+  arrows: false,
+  dots: true,
+  infinite: true,
+  speed: 500,
+  slidesToShow: 3,
+  slidesToScroll: 1,
+  appendDots: dots => (
+    <ul className="flex justify-center space-x-2 py-3 text-orange-600">
+      {dots}
+    </ul>
+  ),
+  initialSlide: 0,
+  responsive: [
+    {
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 3,
+        infinite: true,
+        dots: true,
       },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          initialSlide: 2,
-        },
+    },
+    {
+      breakpoint: 600,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2,
+        initialSlide: 2,
       },
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-        },
+    },
+    {
+      breakpoint: 450,
+      settings: {
+        slidesToShow: 1,
+        slidesToScroll: 1,
       },
-    ],
-  };
+    },
+  ],
+};
+
 
   return (
     <div id="recomendation">
@@ -55,7 +57,6 @@ const Recommendations = () => {
       <Slider {...settings}>
         {RecomendationData.map((card) => (
           <div key={card.id} className="px-3">
-            `{" "}
             <div className="bg-white shadow-md rounded-lg p-6 text-center">
               <img src={card.rating} alt="rating" className="w-[180px] py-3" />
               <h2 className="font-bold text-lg mb-2 text-start">
