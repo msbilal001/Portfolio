@@ -44,7 +44,7 @@ const Portfolio = () => {
           {filteredCards.map((item, index) => (
             <div
               key={index}
-              className="relative group w-[310px] h-[300px] overflow-hidden rounded-[4px] shadow hover:shadow-lg transition-all duration-300"
+              className="relative group lg:w-[310px] w-full h-[300px] overflow-hidden rounded-[4px] shadow hover:shadow-lg transition-all duration-300"
               onClick={() => setModalData(item)}
             >
               <img
